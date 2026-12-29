@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — DueChase</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    a { color: #2563eb; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-top: 28px; }
+    .meta { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+    .box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 16px 18px; margin: 18px 0; font-size: 14px; }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./">&larr; Back to DueChase Home</a></p>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 29, 2026 &middot; Product: DueChase — Auto Invoice &amp; Payment Chaser for Google Sheets</div>
+
+    <p>DueChase ("we", "our", or "the Add-on") is built with a privacy-first, zero-server-storage design. This Privacy Policy explains how DueChase accesses, uses, and protects Google user data.</p>
+
+    <h2>1. Google API Services User Data Policy &amp; Limited Use</h2>
+    <div class="box">
+      DueChase's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.
+    </div>
+    <p>We explicitly affirm that Google Workspace APIs and any user data accessed through DueChase are <strong>never</strong> used to develop, improve, or train generalized artificial intelligence (AI) or machine learning (ML) models.</p>
+
+    <h2>2. Permissions (OAuth Scopes) We Request &amp; Why</h2>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> — Reads invoice rows (client name, client email, invoice number, amount, due date, status, payment link) and writes back reminder status (<code>Last Stage Sent</code>, <code>Last Sent Date</code>) strictly inside the active Google Sheet where you open DueChase. We cannot access any other spreadsheets in your Google Drive.</li>
+      <li><code>https://www.googleapis.com/auth/script.send_mail</code> — Sends payment reminder emails from your own Gmail account only when you click "Send Reminders Now" or enable the optional Daily 9 AM schedule. DueChase does not read, search, or modify your Gmail inbox.</li>
+      <li><code>https://www.googleapis.com/auth/script.container.ui</code> — Renders the DueChase sidebar interface inside Google Sheets.</li>
+      <li><code>https://www.googleapis.com/auth/script.scriptapp</code> — Creates or removes your optional daily 9 AM automated reminder trigger at your explicit request.</li>
+    </ul>
+
+    <h2>3. Data Storage, Sharing &amp; Retention</h2>
+    <ul>
+      <li><strong>No External Invoice Database:</strong> Your spreadsheet contents, client lists, and email content are processed exclusively within Google Apps Script and are never transmitted to, stored on, or sold to third-party servers.</li>
+      <li><strong>Settings Storage:</strong> Configuration preferences (target sheet name, sender display name, reminder day intervals, monthly free-tier send counter, and optional Pro license key) are stored locally in Google Apps Script <code>PropertiesService</code> tied to your Google account/spreadsheet.</li>
+      <li><strong>Payments &amp; Pro Licensing:</strong> If you upgrade to Pro, payment processing is handled by our Merchant of Record payment provider under their privacy policy. We never see or store your credit card details.</li>
+    </ul>
+
+    <h2>4. Revoking Access &amp; Data Deletion</h2>
+    <p>You may stop automated reminders at any time by clicking "Disable Daily 9 AM Auto-Chase" in the sidebar, and you may uninstall DueChase or revoke all Google permissions at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page. Because we do not store your spreadsheet data on external servers, uninstalling the add-on removes all access immediately.</p>
+
+    <h2>5. Contact &amp; Support</h2>
+    <p>For privacy inquiries, data deletion requests, or support, please open an issue or contact us via our official support page: <a href="https://github.com/jhkmailx-glitch/duechase/issues">https://github.com/jhkmailx-glitch/duechase/issues</a>.</p>
+  </div>
+</body>
+</html>
