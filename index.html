@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DueChase — Auto Invoice &amp; Payment Chaser for Google Sheets</title>
+  <meta name="description" content="Automatically chase unpaid and overdue invoices directly from Google Sheets via your own Gmail. Stops automatically when marked Paid.">
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .hero { text-align: center; padding: 52px 12px 40px; }
+    .pill { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 36px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .sub { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto 26px; }
+    .cta { display: inline-block; background: var(--accent); color: #ffffff; text-decoration: none; padding: 13px 26px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 36px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .section-title { font-size: 22px; margin: 44px 0 16px; text-align: center; }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 20px; }
+    .price-val { font-size: 30px; font-weight: 800; margin: 8px 0 12px; }
+    ul { padding-left: 18px; margin: 0; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 6px; }
+    .trust { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px 24px; margin-top: 36px; font-size: 14px; color: #1e3a8a; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">DueChase</a>
+      <nav>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Google Sheets Add-on</div>
+      <h1>Stop Chasing Late Invoices Manually</h1>
+      <p class="sub">DueChase turns your Google Sheet into an automated 3-stage payment reminder engine. Reminders go out from your own Gmail and stop automatically the moment you mark an invoice <strong>Paid</strong>.</p>
+      <a class="cta" href="#pricing">Get Started Free (10/mo)</a>
+    </section>
+
+    <h2 id="how-it-works" class="section-title">3-Stage Automated Follow-Up</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Stage 1 — Friendly Heads-Up (D-3)</h3>
+        <p>Sends a polite reminder 3 days before the due date with invoice amount, due date, and a direct payment link button.</p>
+      </div>
+      <div class="card">
+        <h3>Stage 2 — Polite Overdue (D+1)</h3>
+        <p>Follows up automatically once an invoice passes its due date, optionally CCing your finance or operations email.</p>
+      </div>
+      <div class="card">
+        <h3>Stage 3 — Final Notice (D+7)</h3>
+        <p>Sends a clear, firm action-required follow-up and logs every sent stage and timestamp directly back into your sheet.</p>
+      </div>
+    </div>
+
+    <div class="trust">
+      <strong>Privacy-First Architecture:</strong> DueChase runs directly inside your Google Workspace account using minimal permissions (<code>spreadsheets.currentonly</code>, <code>script.send_mail</code>, <code>script.container.ui</code>, <code>script.scriptapp</code>). Your invoice spreadsheet data is never copied to or stored on external servers.
+    </div>
+
+    <h2 id="pricing" class="section-title">Simple Pricing</h2>
+    <div class="pricing">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price-val">$0 <span style="font-size:14px;font-weight:500;color:#64748b;">/ month</span></div>
+        <ul>
+          <li>Up to 10 automated reminder emails / month</li>
+          <li>1-click sample Invoices sheet setup</li>
+          <li>Dry-run preview before sending</li>
+          <li>Daily 9 AM automated cloud schedule</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:#2563eb;">
+        <h3>Pro</h3>
+        <div class="price-val">$12 <span style="font-size:14px;font-weight:500;color:#64748b;">/ month ($99/yr)</span></div>
+        <ul>
+          <li>Unlimited automated reminder emails</li>
+          <li>Custom CC on overdue notices</li>
+          <li>Custom Stage 1 / 2 / 3 day intervals</li>
+          <li>Priority email &amp; issue support</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 DueChase. All rights reserved.</div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/jhkmailx-glitch/duechase/issues">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
