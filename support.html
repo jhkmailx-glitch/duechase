@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — DueChase for Google Sheets™</title>
+  <meta name="description" content="Get friendly, direct email support and quick answers for DueChase, the automated invoice reminder add-on for Google Sheets™." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .lead { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 19px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    .email-pill {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 14px;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .copy-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .faq { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 32px; }
+    .faq h2 { font-size: 20px; margin-bottom: 16px; }
+    .faq-item { padding: 14px 0; border-top: 1px solid #f1f5f9; }
+    .faq-item:first-of-type { border-top: none; padding-top: 0; }
+    .faq-item h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+    .checklist { padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .checklist li { margin: 6px 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+    .trademark-note { font-size: 12px; color: #64748b; max-width: 720px; margin: 12px auto 0; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Due<span>Chase</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="support.html" class="active">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <h1>Support Center</h1>
+    <p class="lead">Need help setting up DueChase for Google Sheets™ or have a billing question? Reach us directly by email — no technical account required.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Direct Email Support</h2>
+        <p>Send us a message anytime. We typically respond within <strong>1–2 business days</strong> (KST / UTC+9).</p>
+        <div class="email-pill" id="supportEmail">jhk.mailx@gmail.com</div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:jhk.mailx@gmail.com?subject=DueChase%20Support%20Request&body=Hi%20DueChase%20Support%2C%0A%0ATopic%20(Setup%20%2F%20Reminders%20%2F%20Billing%20%2F%20Privacy)%3A%20%0ADetails%3A%20%0A">Open Email App</a>
+          <button class="btn btn-secondary" type="button" onclick="copyEmail()">Copy Email Address</button>
+        </div>
+        <div id="copyMsg" class="copy-msg">Copied jhk.mailx@gmail.com to clipboard.</div>
+      </div>
+
+      <div class="card">
+        <h2>Helpful Details to Include</h2>
+        <p>Including these quick details helps us resolve your question faster on the first reply:</p>
+        <ul class="checklist">
+          <li>What you were trying to do (e.g., sheet setup, preview, daily trigger)</li>
+          <li>Any status message shown inside the DueChase sidebar</li>
+          <li>Whether you are using the Free plan or Pro plan (never send passwords)</li>
+          <li>For billing/refund questions: your Gumroad receipt email</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>How do I stop reminders for an invoice that was already paid?</h3>
+        <p>Update that invoice row's status column to <strong>Paid</strong> in your Google Sheets™ file. DueChase automatically skips any row marked Paid on the next run.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I check who will receive an email before anything is sent?</h3>
+        <p>Yes. Click <strong>Preview Due Today (Dry Run)</strong> inside the DueChase sidebar to view every matching client, invoice number, amount, and reminder stage without sending emails.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I turn off the Daily 9 AM automated reminders?</h3>
+        <p>Open the DueChase sidebar in Google Sheets™ and click <strong>Disable Daily 9 AM Auto-Chase</strong>. You can turn it back on anytime.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I revoke permissions or remove DueChase?</h3>
+        <p>You can uninstall the add-on or revoke access anytime from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Google Account Permissions</a> page. DueChase does not keep an external copy of your spreadsheet data.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I manage or cancel a Pro subscription?</h3>
+        <p>Pro subscriptions are processed via Gumroad and can be canceled anytime from the receipt email link sent by Gumroad before your next billing date.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 DueChase. Independent software project.</p>
+      <div style="margin:10px 0;">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      <p class="trademark-note">
+        Google Sheets™, Gmail™, Google Drive™, Google Apps Script™, and Google Workspace™ are trademarks of Google LLC. DueChase is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function copyEmail() {
+      const email = 'jhk.mailx@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied);
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showCopied();
+      }
+    }
+    function showCopied() {
+      const msg = document.getElementById('copyMsg');
+      msg.style.display = 'block';
+      setTimeout(function() { msg.style.display = 'none'; }, 3000);
+    }
+  </script>
+</body>
+</html>

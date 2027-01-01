@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About the Developer — DueChase</title>
+  <meta name="description" content="Learn about the independent developer behind DueChase, our privacy-first design principles, and how to contact us." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .nav { background: #ffffff; border-bottom: 1px solid var(--border); }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .lead { font-size: 17px; color: var(--muted); margin-bottom: 30px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 20px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
+    .mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .mini h3 { font-size: 15px; margin-bottom: 6px; }
+    .mini p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .meta-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .meta-table th, .meta-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+    .meta-table th { color: var(--muted); font-weight: 600; width: 34%; }
+    .meta-table a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+    .trademark-note { font-size: 12px; color: #64748b; max-width: 720px; margin: 12px auto 0; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Due<span>Chase</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="badge">Independent Software Developer</div>
+    <h1>About DueChase</h1>
+    <p class="lead">Built by an independent software maker based in South Korea, focused on simple, privacy-respecting automation tools for freelancers and small businesses.</p>
+
+    <div class="card">
+      <h2>Who Is Behind DueChase</h2>
+      <p>DueChase is an independent software project created and operated by a solo developer specializing in operational workflows, spreadsheet automation, and practical back-office tools. After seeing how much time freelancers and small teams lose tracking overdue invoices across spreadsheets and emails, DueChase was built to turn an existing Google Sheets™ file into a polite, automated payment-reminder workflow.</p>
+      <p>We do not sell user data, run invasive ad tracking, or force small teams onto bloated SaaS subscriptions just to send follow-up reminders.</p>
+    </div>
+
+    <div class="card">
+      <h2>Engineering &amp; Privacy Principles</h2>
+      <div class="principles">
+        <div class="mini">
+          <h3>Zero External Servers</h3>
+          <p>Your invoice rows and client email addresses stay inside your own Google Sheets™ file and Google Apps Script™ runtime.</p>
+        </div>
+        <div class="mini">
+          <h3>Least-Privilege Access</h3>
+          <p>We request only the active spreadsheet, sidebar UI, email sending, and optional daily trigger permissions needed to run reminders.</p>
+        </div>
+        <div class="mini">
+          <h3>Transparent Support</h3>
+          <p>Direct email support from the developer who maintains the tool — no automated ticket black holes or forced developer portals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Developer Information</h2>
+      <table class="meta-table">
+        <tr>
+          <th>Developer / Project Name</th>
+          <td>DueChase (Independent Developer)</td>
+        </tr>
+        <tr>
+          <th>Location</th>
+          <td>South Korea (UTC+9 / KST)</td>
+        </tr>
+        <tr>
+          <th>Focus Area</th>
+          <td>Productivity &amp; invoice workflow automation for Google Sheets™ and Gmail™</td>
+        </tr>
+        <tr>
+          <th>Developer &amp; Support Email</th>
+          <td><a href="mailto:jhk.mailx@gmail.com">jhk.mailx@gmail.com</a></td>
+        </tr>
+        <tr>
+          <th>User Support Page</th>
+          <td><a href="support.html">DueChase Support Center</a></td>
+        </tr>
+      </table>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 DueChase. Independent software project.</p>
+      <div style="margin:10px 0;">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      <p class="trademark-note">
+        Google Sheets™, Gmail™, Google Drive™, Google Apps Script™, and Google Workspace™ are trademarks of Google LLC. DueChase is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

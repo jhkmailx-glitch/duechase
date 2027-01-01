@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DueChase — Auto Invoice &amp; Payment Chaser for Google Sheets</title>
-  <meta name="description" content="Automate overdue invoice reminders directly inside Google Sheets with zero external servers." />
+  <title>DueChase — Auto Invoice &amp; Payment Chaser for Google Sheets™</title>
+  <meta name="description" content="Automate polite overdue invoice payment reminders directly inside Google Sheets™ using your own Gmail™ account, with zero external invoice servers." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -18,12 +18,45 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
+    .nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .container { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
     header { text-align: center; margin-bottom: 48px; }
     .badge {
       display: inline-block;
@@ -31,16 +64,16 @@
       color: var(--primary);
       font-weight: 600;
       font-size: 13px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
-    h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
-    .subtitle { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+    h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.025em; }
+    .subtitle { font-size: 18px; color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
     .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-block;
-      padding: 14px 24px;
+      padding: 13px 22px;
       border-radius: 10px;
       font-weight: 600;
       text-decoration: none;
@@ -51,7 +84,7 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background: #f1f5f9; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 48px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -60,7 +93,28 @@
     }
     .card h3 { font-size: 18px; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 15px; }
-    .pricing-title { text-align: center; font-size: 28px; margin-bottom: 24px; }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 24px; letter-spacing: -0.02em; }
+    .steps {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 48px;
+    }
+    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 48px; }
     .price-card {
       background: var(--card);
@@ -77,27 +131,55 @@
     ul { list-style: none; margin: 16px 0 24px; }
     ul li { padding: 6px 0; color: var(--muted); font-size: 15px; }
     ul li::before { content: "✓ "; color: var(--primary); font-weight: 700; }
+    .about-band {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .about-band p { color: var(--muted); max-width: 600px; font-size: 15px; margin-top: 6px; }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 14px;
-      padding-top: 24px;
+      font-size: 13px;
+      padding-top: 28px;
       border-top: 1px solid var(--border);
     }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+    .footer-links { margin: 12px 0; }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
+    .trademark-note { font-size: 12px; color: #64748b; max-width: 720px; margin: 12px auto 0; }
   </style>
 </head>
 <body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Due<span>Chase</span></a>
+      <div class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
     <header>
-      <div class="badge">Google Sheets™ Editor Add-on • Zero External Servers</div>
+      <div class="badge">Editor Add-on for Google Sheets™ &bull; Zero External Invoice Servers</div>
       <h1>DueChase — Auto Invoice &amp; Payment Chaser</h1>
       <p class="subtitle">
-        Stop chasing unpaid invoices manually. Track due dates and send polite, automated payment reminders directly from your Google Sheet and Gmail.
+        Stop chasing unpaid invoices manually. Track due dates and send polite, automated 3-stage payment reminders directly from your Google Sheets™ file and Gmail™ account.
       </p>
       <div class="cta-group">
-        <a class="btn btn-primary" href="https://4586638972061.gumroad.com/l/duechase-pro" target="_blank" rel="noopener noreferrer">Upgrade to Pro ($12/mo)</a>
+        <a class="btn btn-primary" href="#how-it-works">See How It Works</a>
         <a class="btn btn-secondary" href="#pricing">Compare Free vs Pro</a>
       </div>
     </header>
@@ -105,33 +187,54 @@
     <section class="grid">
       <div class="card">
         <h3>1-Click Invoice Sheet</h3>
-        <p>Generate a ready-to-use invoice tracking template inside Google Sheets in one click.</p>
+        <p>Generate a structured invoice tracking sheet inside Google Sheets™ in one click, with due dates, statuses, and reminder logs.</p>
       </div>
       <div class="card">
         <h3>Dry-Run Preview First</h3>
-        <p>Preview exactly which overdue clients will be emailed today before a single message is sent.</p>
+        <p>Preview exactly which overdue clients match Stage 1, 2, or 3 today before sending a single Gmail™ reminder.</p>
       </div>
       <div class="card">
         <h3>Privacy-First Architecture</h3>
-        <p>Runs 100% inside your own Google account. Your invoice data is never stored on third-party servers.</p>
+        <p>Runs inside your own Google Apps Script™ environment. Invoice data is never copied to third-party servers.</p>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="steps">
+      <h2 class="section-title" style="margin-bottom: 24px;">How It Works</h2>
+      <div class="step-grid">
+        <div>
+          <div class="step-num">1</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Create Your Sheet</h3>
+          <p style="color:var(--muted); font-size:14px;">Click <strong>1-Click Create Invoices Sheet</strong> in the sidebar to add client, invoice, amount, due date, and payment link columns.</p>
+        </div>
+        <div>
+          <div class="step-num">2</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Preview Reminders</h3>
+          <p style="color:var(--muted); font-size:14px;">Run <strong>Preview Due Today (Dry Run)</strong> to inspect every recipient for your D-3, D+1, and D+7 stages safely.</p>
+        </div>
+        <div>
+          <div class="step-num">3</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Automate &amp; Auto-Stop</h3>
+          <p style="color:var(--muted); font-size:14px;">Enable the optional Daily 9 AM trigger. As soon as you change an invoice status to <strong>Paid</strong>, follow-ups stop automatically.</p>
+        </div>
       </div>
     </section>
 
     <section id="pricing">
-      <h2 class="pricing-title">Simple, Transparent Pricing</h2>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
       <div class="pricing-grid">
         <div class="price-card">
           <div>
             <h3>Free</h3>
             <div class="price">$0 <span>/ forever</span></div>
             <ul>
-              <li>1-Click Invoices Sheet setup</li>
+              <li>1-Click Invoices sheet setup</li>
               <li>Dry-run preview before sending</li>
               <li>Up to 10 automated reminders / month</li>
-              <li>Runs inside your Google Sheets</li>
+              <li>Runs inside your Google Sheets™ account</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="https://github.com/jhkmailx-glitch/duechase/issues" target="_blank" rel="noopener noreferrer" style="text-align:center;">Get Support</a>
+          <a class="btn btn-secondary" href="support.html" style="text-align:center;">Questions? Contact Support</a>
         </div>
 
         <div class="price-card featured">
@@ -141,23 +244,35 @@
             <ul>
               <li>Unlimited automated payment reminders</li>
               <li>Custom overdue CC &amp; escalation cadence</li>
-              <li>Daily scheduled auto-chase triggers</li>
-              <li>Instant License Key activation via Gumroad</li>
+              <li>Daily 9 AM scheduled auto-chase triggers</li>
+              <li>Simple license activation via Gumroad</li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="https://4586638972061.gumroad.com/l/duechase-pro" target="_blank" rel="noopener noreferrer" style="text-align:center;">Upgrade to Pro</a>
+          <a class="btn btn-primary" href="https://4586638972061.gumroad.com/l/duechase-pro" target="_blank" rel="noopener noreferrer" style="text-align:center;">Get Pro on Gumroad</a>
         </div>
       </div>
     </section>
 
-    <footer>
-      <p style="margin-bottom: 10px;">© 2026 DueChase. Built for Google Sheets™.</p>
+    <section class="about-band">
       <div>
+        <h3 style="font-size:20px;">Built by an Independent Developer</h3>
+        <p>DueChase is created and maintained by an independent software maker focused on lightweight, privacy-first workflow automation for freelancers and small teams using Google Sheets™ and Gmail™.</p>
+      </div>
+      <a class="btn btn-secondary" href="about.html">About the Developer</a>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 DueChase. Independent software project.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
-        <a href="https://github.com/jhkmailx-glitch/duechase/issues" target="_blank" rel="noopener noreferrer">Support</a>
         <a href="mailto:jhk.mailx@gmail.com">jhk.mailx@gmail.com</a>
       </div>
+      <p class="trademark-note">
+        Google Sheets™, Gmail™, Google Drive™, Google Apps Script™, and Google Workspace™ are trademarks of Google LLC. DueChase is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC.
+      </p>
     </footer>
   </div>
 </body>
